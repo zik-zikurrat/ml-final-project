@@ -1,0 +1,1304 @@
+{
+  "eda": {
+    "total_pickups": 41829354,
+    "rows": 1105639,
+    "n_days": 366,
+    "n_zones": 265,
+    "zones_with_pickups": 263,
+    "by_borough": [
+      {
+        "borough": "Manhattan",
+        "pickups_millions": 36.7895,
+        "share_%": 87.9513,
+        "n_zones": 69
+      },
+      {
+        "borough": "Queens",
+        "pickups_millions": 4.0541,
+        "share_%": 9.6921,
+        "n_zones": 69
+      },
+      {
+        "borough": "Brooklyn",
+        "pickups_millions": 0.6937,
+        "share_%": 1.6584,
+        "n_zones": 61
+      },
+      {
+        "borough": "Unknown",
+        "pickups_millions": 0.1481,
+        "share_%": 0.354,
+        "n_zones": 2
+      },
+      {
+        "borough": "Bronx",
+        "pickups_millions": 0.1362,
+        "share_%": 0.3255,
+        "n_zones": 43
+      },
+      {
+        "borough": "EWR",
+        "pickups_millions": 0.006,
+        "share_%": 0.0143,
+        "n_zones": 1
+      },
+      {
+        "borough": "Staten Island",
+        "pickups_millions": 0.0019,
+        "share_%": 0.0045,
+        "n_zones": 20
+      }
+    ],
+    "weekend_share_of_pickups": 0.2788673714635899,
+    "n_weekend_days": 104,
+    "busiest_hour_weekday": 18,
+    "busiest_hour_weekend": 18,
+    "mean_daily_pickups_by_weekday_mon_to_sun": [
+      98257.0,
+      113215.0,
+      119606.0,
+      125638.0,
+      119304.0,
+      121460.0,
+      102864.0
+    ],
+    "mean_daily_pickups_by_month": [
+      97457.0,
+      105555.0,
+      117421.0,
+      119025.0,
+      122090.0,
+      119796.0,
+      100925.0,
+      97770.0,
+      122913.0,
+      125480.0,
+      123284.0,
+      120075.0
+    ],
+    "hourly_share_weekday": [
+      0.0189,
+      0.0092,
+      0.005,
+      0.0034,
+      0.0037,
+      0.0067,
+      0.0164,
+      0.0334,
+      0.0452,
+      0.0459,
+      0.046,
+      0.0485,
+      0.0522,
+      0.054,
+      0.0593,
+      0.0618,
+      0.0626,
+      0.0705,
+      0.0751,
+      0.0647,
+      0.0595,
+      0.0616,
+      0.0558,
+      0.0407
+    ],
+    "hourly_share_weekend": [
+      0.0543,
+      0.0435,
+      0.0308,
+      0.0202,
+      0.0118,
+      0.0056,
+      0.0087,
+      0.0127,
+      0.0197,
+      0.0307,
+      0.0409,
+      0.0483,
+      0.055,
+      0.0578,
+      0.0588,
+      0.0594,
+      0.0621,
+      0.0635,
+      0.0637,
+      0.059,
+      0.0511,
+      0.0492,
+      0.0487,
+      0.0447
+    ],
+    "thresholds": [
+      {
+        "min_trips_per_year": 1000,
+        "zones_kept": 218,
+        "share_of_pickups_%": 99.9707,
+        "avg_pickups_per_weekend_hour": 11.6195,
+        "random_noise_%": 29.3364
+      },
+      {
+        "min_trips_per_year": 5000,
+        "zones_kept": 138,
+        "share_of_pickups_%": 99.4526,
+        "avg_pickups_per_weekend_hour": 58.0974,
+        "random_noise_%": 13.1196
+      },
+      {
+        "min_trips_per_year": 20000,
+        "zones_kept": 85,
+        "share_of_pickups_%": 98.1731,
+        "avg_pickups_per_weekend_hour": 232.3895,
+        "random_noise_%": 6.5598
+      }
+    ],
+    "kept_zones": 138,
+    "dropped_zones": 127,
+    "kept_share_of_pickups": 0.9945262123818599,
+    "dropped_by_borough": {
+      "Queens": 38,
+      "Bronx": 37,
+      "Brooklyn": 24,
+      "Staten Island": 20,
+      "Manhattan": 8
+    },
+    "dropped_by_service_zone": {
+      "Boro Zone": 123,
+      "Yellow Zone": 4
+    },
+    "income": {
+      "zones_with_income": 230,
+      "kept_zones_with_income": 125,
+      "median": 87208.63405931169,
+      "min": 28981.48979893554,
+      "max": 239156.5999263894,
+      "median_by_borough": {
+        "Bronx": 47749.0,
+        "Brooklyn": 83280.0,
+        "Manhattan": 134504.0,
+        "Queens": 89827.0,
+        "Staten Island": 103453.0
+      },
+      "spearman_income_vs_pickups_kept_zones": 0.5671274961597541,
+      "kept_zones_without_income": [
+        "Newark Airport",
+        "Battery Park",
+        "Battery Park City",
+        "Central Park",
+        "Financial District South",
+        "Flushing Meadows-Corona Park",
+        "Hudson Sq",
+        "JFK Airport",
+        "LaGuardia Airport",
+        "Meatpacking/West Village West",
+        "Stuy Town/Peter Cooper Village",
+        "Unknown location",
+        "Outside of NYC"
+      ]
+    }
+  },
+  "preprocessing": {
+    "description": "48 features = share of a zone's weekday (wd_00..wd_23) and weekend (we_00..we_23) pickups in each hour; zones with >= 5000 pickups in 2024; StandardScaler (mean 0, std 1 per column) fitted inside the model pipeline; no volume, income or location features are used",
+    "n_zones": 138,
+    "n_features": 48,
+    "min_trips_per_year": 5000,
+    "column_std_min": 0.006109374316881443,
+    "column_std_max": 0.03649651128502912
+  },
+  "criteria_table": [
+    {
+      "k": 2,
+      "silhouette_mean": 0.2721,
+      "silhouette_std": 0.0015,
+      "davies_bouldin_mean": 1.4834,
+      "davies_bouldin_std": 0.0024,
+      "calinski_harabasz_mean": 44.6509,
+      "calinski_harabasz_std": 0.0032,
+      "inertia_mean": 4986.7686,
+      "inertia_std": 0.0875,
+      "gmm_bic_mean": 16707.5204,
+      "gmm_bic_std": 73.4803,
+      "kmeans_vs_gmm_ari_mean": 0.2019,
+      "kmeans_vs_gmm_ari_std": 0.1405
+    },
+    {
+      "k": 3,
+      "silhouette_mean": 0.3012,
+      "silhouette_std": 0.0082,
+      "davies_bouldin_mean": 1.1888,
+      "davies_bouldin_std": 0.0193,
+      "calinski_harabasz_mean": 52.9201,
+      "calinski_harabasz_std": 0.0252,
+      "inertia_mean": 3713.001,
+      "inertia_std": 0.777,
+      "gmm_bic_mean": 14906.1226,
+      "gmm_bic_std": 1.8214,
+      "kmeans_vs_gmm_ari_mean": 0.5231,
+      "kmeans_vs_gmm_ari_std": 0.0636
+    },
+    {
+      "k": 4,
+      "silhouette_mean": 0.2251,
+      "silhouette_std": 0.0018,
+      "davies_bouldin_mean": 1.324,
+      "davies_bouldin_std": 0.0162,
+      "calinski_harabasz_mean": 47.9316,
+      "calinski_harabasz_std": 0.0595,
+      "inertia_mean": 3195.2234,
+      "inertia_std": 2.052,
+      "gmm_bic_mean": 14017.7008,
+      "gmm_bic_std": 15.138,
+      "kmeans_vs_gmm_ari_mean": 0.7356,
+      "kmeans_vs_gmm_ari_std": 0.0714
+    },
+    {
+      "k": 5,
+      "silhouette_mean": 0.2245,
+      "silhouette_std": 0.0021,
+      "davies_bouldin_mean": 1.2944,
+      "davies_bouldin_std": 0.0026,
+      "calinski_harabasz_mean": 45.1069,
+      "calinski_harabasz_std": 0.0314,
+      "inertia_mean": 2810.8304,
+      "inertia_std": 1.1261,
+      "gmm_bic_mean": 13164.8588,
+      "gmm_bic_std": 5.3112,
+      "kmeans_vs_gmm_ari_mean": 0.8922,
+      "kmeans_vs_gmm_ari_std": 0.0603
+    },
+    {
+      "k": 6,
+      "silhouette_mean": 0.2288,
+      "silhouette_std": 0.0022,
+      "davies_bouldin_mean": 1.2332,
+      "davies_bouldin_std": 0.0122,
+      "calinski_harabasz_mean": 43.2447,
+      "calinski_harabasz_std": 0.1234,
+      "inertia_mean": 2510.9448,
+      "inertia_std": 4.453,
+      "gmm_bic_mean": 12950.095,
+      "gmm_bic_std": 158.0375,
+      "kmeans_vs_gmm_ari_mean": 0.8424,
+      "kmeans_vs_gmm_ari_std": 0.1068
+    },
+    {
+      "k": 7,
+      "silhouette_mean": 0.2229,
+      "silhouette_std": 0.0141,
+      "davies_bouldin_mean": 1.2266,
+      "davies_bouldin_std": 0.1172,
+      "calinski_harabasz_mean": 39.437,
+      "calinski_harabasz_std": 0.7606,
+      "inertia_mean": 2360.7177,
+      "inertia_std": 29.3636,
+      "gmm_bic_mean": 12821.4296,
+      "gmm_bic_std": 109.5679,
+      "kmeans_vs_gmm_ari_mean": 0.6951,
+      "kmeans_vs_gmm_ari_std": 0.1231
+    },
+    {
+      "k": 8,
+      "silhouette_mean": 0.2128,
+      "silhouette_std": 0.0083,
+      "davies_bouldin_mean": 1.3033,
+      "davies_bouldin_std": 0.0505,
+      "calinski_harabasz_mean": 37.1129,
+      "calinski_harabasz_std": 0.1853,
+      "inertia_mean": 2209.2065,
+      "inertia_std": 7.3435,
+      "gmm_bic_mean": 12722.7896,
+      "gmm_bic_std": 117.1257,
+      "kmeans_vs_gmm_ari_mean": 0.6671,
+      "kmeans_vs_gmm_ari_std": 0.0864
+    },
+    {
+      "k": 9,
+      "silhouette_mean": 0.2054,
+      "silhouette_std": 0.0175,
+      "davies_bouldin_mean": 1.2636,
+      "davies_bouldin_std": 0.1114,
+      "calinski_harabasz_mean": 34.6356,
+      "calinski_harabasz_std": 0.2752,
+      "inertia_mean": 2104.2792,
+      "inertia_std": 11.4608,
+      "gmm_bic_mean": 12607.5584,
+      "gmm_bic_std": 106.9591,
+      "kmeans_vs_gmm_ari_mean": 0.6142,
+      "kmeans_vs_gmm_ari_std": 0.1476
+    },
+    {
+      "k": 10,
+      "silhouette_mean": 0.2094,
+      "silhouette_std": 0.0083,
+      "davies_bouldin_mean": 1.2824,
+      "davies_bouldin_std": 0.0731,
+      "calinski_harabasz_mean": 32.7433,
+      "calinski_harabasz_std": 0.3095,
+      "inertia_mean": 2005.9674,
+      "inertia_std": 13.1854,
+      "gmm_bic_mean": 12540.4143,
+      "gmm_bic_std": 176.5256,
+      "kmeans_vs_gmm_ari_mean": 0.7036,
+      "kmeans_vs_gmm_ari_std": 0.1525
+    }
+  ],
+  "kmeans_cluster_sizes_by_k": {
+    "2": [
+      87,
+      51
+    ],
+    "3": [
+      78,
+      42,
+      18
+    ],
+    "4": [
+      47,
+      40,
+      37,
+      14
+    ],
+    "5": [
+      35,
+      35,
+      33,
+      22,
+      13
+    ],
+    "6": [
+      36,
+      35,
+      27,
+      22,
+      13,
+      5
+    ],
+    "7": [
+      36,
+      34,
+      30,
+      22,
+      9,
+      5,
+      2
+    ],
+    "8": [
+      35,
+      30,
+      29,
+      26,
+      8,
+      5,
+      4,
+      1
+    ],
+    "9": [
+      35,
+      29,
+      24,
+      22,
+      11,
+      8,
+      5,
+      3,
+      1
+    ],
+    "10": [
+      28,
+      26,
+      24,
+      22,
+      11,
+      9,
+      9,
+      4,
+      3,
+      2
+    ]
+  },
+  "bootstrap_ari": [
+    {
+      "k": 2,
+      "method": "kmeans",
+      "ari_mean": 0.5237,
+      "ari_std": 0.3255,
+      "ari_min": 0.007
+    },
+    {
+      "k": 2,
+      "method": "gmm",
+      "ari_mean": 0.4362,
+      "ari_std": 0.3774,
+      "ari_min": -0.0072
+    },
+    {
+      "k": 3,
+      "method": "kmeans",
+      "ari_mean": 0.7338,
+      "ari_std": 0.1499,
+      "ari_min": 0.3661
+    },
+    {
+      "k": 3,
+      "method": "gmm",
+      "ari_mean": 0.6283,
+      "ari_std": 0.1793,
+      "ari_min": 0.2053
+    },
+    {
+      "k": 4,
+      "method": "kmeans",
+      "ari_mean": 0.5794,
+      "ari_std": 0.1922,
+      "ari_min": 0.3438
+    },
+    {
+      "k": 4,
+      "method": "gmm",
+      "ari_mean": 0.4888,
+      "ari_std": 0.1681,
+      "ari_min": 0.2777
+    },
+    {
+      "k": 5,
+      "method": "kmeans",
+      "ari_mean": 0.6817,
+      "ari_std": 0.1633,
+      "ari_min": 0.2955
+    },
+    {
+      "k": 5,
+      "method": "gmm",
+      "ari_mean": 0.6824,
+      "ari_std": 0.1306,
+      "ari_min": 0.415
+    },
+    {
+      "k": 6,
+      "method": "kmeans",
+      "ari_mean": 0.6796,
+      "ari_std": 0.1743,
+      "ari_min": 0.3847
+    },
+    {
+      "k": 6,
+      "method": "gmm",
+      "ari_mean": 0.6686,
+      "ari_std": 0.1148,
+      "ari_min": 0.3744
+    },
+    {
+      "k": 7,
+      "method": "kmeans",
+      "ari_mean": 0.645,
+      "ari_std": 0.1542,
+      "ari_min": 0.4325
+    },
+    {
+      "k": 7,
+      "method": "gmm",
+      "ari_mean": 0.6649,
+      "ari_std": 0.1036,
+      "ari_min": 0.47
+    },
+    {
+      "k": 8,
+      "method": "kmeans",
+      "ari_mean": 0.6555,
+      "ari_std": 0.0977,
+      "ari_min": 0.481
+    },
+    {
+      "k": 8,
+      "method": "gmm",
+      "ari_mean": 0.526,
+      "ari_std": 0.0625,
+      "ari_min": 0.4343
+    },
+    {
+      "k": 9,
+      "method": "kmeans",
+      "ari_mean": 0.6023,
+      "ari_std": 0.0992,
+      "ari_min": 0.4452
+    },
+    {
+      "k": 9,
+      "method": "gmm",
+      "ari_mean": 0.5649,
+      "ari_std": 0.0807,
+      "ari_min": 0.4612
+    },
+    {
+      "k": 10,
+      "method": "kmeans",
+      "ari_mean": 0.6017,
+      "ari_std": 0.1014,
+      "ari_min": 0.4547
+    },
+    {
+      "k": 10,
+      "method": "gmm",
+      "ari_mean": 0.5829,
+      "ari_std": 0.1044,
+      "ari_min": 0.4288
+    }
+  ],
+  "votes": {
+    "silhouette (highest)": 3,
+    "Davies-Bouldin (lowest)": 3,
+    "Calinski-Harabasz (highest)": 3,
+    "elbow of KMeans inertia": 5,
+    "GMM BIC (lowest)": 10,
+    "bootstrap stability of KMeans (highest)": 3
+  },
+  "chosen_k": 3,
+  "chosen_method": "KMeans (StandardScaler + KMeans, n_init=10, random_state=42)",
+  "chosen_method_reason": "k=3 wins 4 of 6 criteria; KMeans is more stable under bootstrap than the Gaussian mixture at k=3 and its BIC never reaches a minimum on k=2..10",
+  "final_model": {
+    "scores": {
+      "silhouette": 0.2964948912120403,
+      "davies_bouldin": 1.202583585836052,
+      "calinski_harabasz": 52.940166168678076
+    },
+    "sizes": {
+      "All-day hub": 78,
+      "Morning commuter": 42,
+      "Nightlife": 18
+    },
+    "agreement": {
+      "kmeans_vs_gmm_ari_mean_5_seeds": 0.5231176281794183,
+      "kmeans_vs_gmm_ari_std_5_seeds": 0.06355821285903893,
+      "kmeans_vs_ward_ari": 0.5360338562153139,
+      "gmm_vs_ward_ari": 0.6467255569567373,
+      "zones_moved_kmeans_to_gmm": 22,
+      "zones_moved_kmeans_to_ward": 22
+    },
+    "sensitivity": {
+      "ari_vs_seeds_0_to_4_mean": 0.8992800982626482,
+      "ari_vs_seeds_0_to_4_std": 0.1043876842147154,
+      "ari_raw_shares_vs_standardised": 0.8113138216259369,
+      "ari_without_pseudo_zones": 0.947808438903982
+    }
+  },
+  "dimensionality_reduction": {
+    "pca_explained_variance_first5": [
+      0.3628348569990324,
+      0.32192228446920346,
+      0.09040218147017717,
+      0.048056944303677254,
+      0.027352475828973852
+    ],
+    "pca_components_for_90pct": 8,
+    "embedding_quality_5_seeds": [
+      {
+        "method": "PCA",
+        "trustworthiness_10nn_mean": 0.9373,
+        "trustworthiness_10nn_std": 0.0,
+        "distance_spearman_mean": 0.9298,
+        "distance_spearman_std": 0.0,
+        "silhouette_in_2d_mean": 0.4269,
+        "silhouette_in_2d_std": 0.0
+      },
+      {
+        "method": "UMAP (n_neighbors=15)",
+        "trustworthiness_10nn_mean": 0.9309,
+        "trustworthiness_10nn_std": 0.0045,
+        "distance_spearman_mean": 0.7187,
+        "distance_spearman_std": 0.0105,
+        "silhouette_in_2d_mean": 0.3084,
+        "silhouette_in_2d_std": 0.0048
+      },
+      {
+        "method": "t-SNE (perplexity=30)",
+        "trustworthiness_10nn_mean": 0.9502,
+        "trustworthiness_10nn_std": 0.0,
+        "distance_spearman_mean": 0.673,
+        "distance_spearman_std": 0.0,
+        "silhouette_in_2d_mean": 0.3457,
+        "silhouette_in_2d_std": 0.0
+      }
+    ],
+    "silhouette_48d": 0.2964948912120403
+  },
+  "cluster_names": {
+    "0": "Nightlife",
+    "1": "All-day hub",
+    "2": "Morning commuter"
+  },
+  "cluster_sizes": {
+    "Nightlife": 18,
+    "All-day hub": 78,
+    "Morning commuter": 42
+  },
+  "cluster_profiles": [
+    {
+      "name": "Nightlife",
+      "n_zones": 18,
+      "pickups_millions": 4.1464,
+      "busiest_zones": "East Village, West Village, Greenwich Village South, Lower East Side",
+      "weekday_peak_hour": 23,
+      "weekend_peak_hour": 1,
+      "weekday_morning_share": 0.1321,
+      "weekend_night_share": 0.5183,
+      "weekday_weekend_ratio": 0.4975,
+      "main_borough": "Manhattan",
+      "main_borough_share": 0.4444,
+      "median_income": 111437.7083,
+      "zones_with_income": 15
+    },
+    {
+      "name": "All-day hub",
+      "n_zones": 78,
+      "pickups_millions": 36.2637,
+      "busiest_zones": "JFK Airport, Upper East Side South, Midtown Center, Upper East Side North",
+      "weekday_peak_hour": 18,
+      "weekend_peak_hour": 17,
+      "weekday_morning_share": 0.1578,
+      "weekend_night_share": 0.2003,
+      "weekday_weekend_ratio": 0.9733,
+      "main_borough": "Manhattan",
+      "main_borough_share": 0.6282,
+      "median_income": 127652.753,
+      "zones_with_income": 69
+    },
+    {
+      "name": "Morning commuter",
+      "n_zones": 42,
+      "pickups_millions": 1.1903,
+      "busiest_zones": "Yorkville East, Central Harlem North, Stuy Town/Peter Cooper Village, Hamilton Heights",
+      "weekday_peak_hour": 7,
+      "weekend_peak_hour": 9,
+      "weekday_morning_share": 0.3385,
+      "weekend_night_share": 0.1685,
+      "weekday_weekend_ratio": 1.0542,
+      "main_borough": "Brooklyn",
+      "main_borough_share": 0.5238,
+      "median_income": 76721.0161,
+      "zones_with_income": 41
+    }
+  ],
+  "typical_zones_nearest_centre": {
+    "Nightlife": [
+      "East Village (Manhattan)",
+      "Williamsburg (South Side) (Brooklyn)",
+      "Greenpoint (Brooklyn)",
+      "West Village (Manhattan)",
+      "Greenwich Village South (Manhattan)"
+    ],
+    "All-day hub": [
+      "Unknown location (Unknown)",
+      "Garment District (Manhattan)",
+      "Kips Bay (Manhattan)",
+      "Yorkville West (Manhattan)",
+      "Murray Hill (Manhattan)"
+    ],
+    "Morning commuter": [
+      "Crown Heights North (Brooklyn)",
+      "East Concourse/Concourse Village (Bronx)",
+      "Flatbush/Ditmas Park (Brooklyn)",
+      "Prospect-Lefferts Gardens (Brooklyn)",
+      "Crown Heights South (Brooklyn)"
+    ]
+  },
+  "cluster_borough_share": [
+    {
+      "cluster": "Nightlife",
+      "Bronx": 0.0,
+      "Brooklyn": 0.3333,
+      "EWR": 0.0,
+      "Manhattan": 0.4444,
+      "Queens": 0.1667,
+      "Unknown": 0.0556
+    },
+    {
+      "cluster": "All-day hub",
+      "Bronx": 0.0128,
+      "Brooklyn": 0.1154,
+      "EWR": 0.0128,
+      "Manhattan": 0.6282,
+      "Queens": 0.2179,
+      "Unknown": 0.0128
+    },
+    {
+      "cluster": "Morning commuter",
+      "Bronx": 0.119,
+      "Brooklyn": 0.5238,
+      "EWR": 0.0,
+      "Manhattan": 0.0952,
+      "Queens": 0.2619,
+      "Unknown": 0.0
+    }
+  ],
+  "cluster_service_zone_share": [
+    {
+      "cluster": "Nightlife",
+      "Airports": 0.0,
+      "Boro Zone": 0.5,
+      "EWR": 0.0,
+      "Unknown": 0.0556,
+      "Yellow Zone": 0.4444
+    },
+    {
+      "cluster": "All-day hub",
+      "Airports": 0.0256,
+      "Boro Zone": 0.4231,
+      "EWR": 0.0128,
+      "Unknown": 0.0128,
+      "Yellow Zone": 0.5256
+    },
+    {
+      "cluster": "Morning commuter",
+      "Airports": 0.0,
+      "Boro Zone": 0.9524,
+      "EWR": 0.0,
+      "Unknown": 0.0,
+      "Yellow Zone": 0.0476
+    }
+  ],
+  "airports": [
+    {
+      "zone_id": 1,
+      "zone": "Newark Airport",
+      "cluster": "All-day hub",
+      "zone_silhouette": 0.2464,
+      "pickups_2024": 5964
+    },
+    {
+      "zone_id": 132,
+      "zone": "JFK Airport",
+      "cluster": "All-day hub",
+      "zone_silhouette": 0.4149,
+      "pickups_2024": 1990303
+    },
+    {
+      "zone_id": 138,
+      "zone": "LaGuardia Airport",
+      "cluster": "All-day hub",
+      "zone_silhouette": 0.4392,
+      "pickups_2024": 1295823
+    }
+  ],
+  "zone_silhouette_by_cluster": {
+    "All-day hub": 0.3528176655816648,
+    "Morning commuter": 0.23180036031675857,
+    "Nightlife": 0.20338344103265843
+  },
+  "naming_rules": "Nightlife if >= 40% of weekend pickups fall in 22:00-03:59; else Morning commuter if the weekday peak hour is <= 10:00; else All-day hub",
+  "null_model": {
+    "n_null_datasets": 20,
+    "smallest_possible_p": 0.047619047619047616,
+    "test_at_chosen_k": [
+      {
+        "null": "shuffled",
+        "criterion": "silhouette",
+        "real": 0.2965,
+        "null_mean": 0.0222,
+        "null_std": 0.0029,
+        "null_best": 0.0277,
+        "z_score": 93.8364,
+        "p_value": 0.0476
+      },
+      {
+        "null": "shuffled",
+        "criterion": "davies_bouldin",
+        "real": 1.2026,
+        "null_mean": 4.735,
+        "null_std": 0.1213,
+        "null_best": 4.5303,
+        "z_score": -29.1177,
+        "p_value": 0.0476
+      },
+      {
+        "null": "shuffled",
+        "criterion": "calinski_harabasz",
+        "real": 52.9402,
+        "null_mean": 4.0167,
+        "null_std": 0.1651,
+        "null_best": 4.2917,
+        "z_score": 296.3396,
+        "p_value": 0.0476
+      },
+      {
+        "null": "gaussian",
+        "criterion": "silhouette",
+        "real": 0.2965,
+        "null_mean": 0.2072,
+        "null_std": 0.0126,
+        "null_best": 0.2299,
+        "z_score": 7.0707,
+        "p_value": 0.0476
+      },
+      {
+        "null": "gaussian",
+        "criterion": "davies_bouldin",
+        "real": 1.2026,
+        "null_mean": 1.4152,
+        "null_std": 0.059,
+        "null_best": 1.3024,
+        "z_score": -3.6041,
+        "p_value": 0.0476
+      },
+      {
+        "null": "gaussian",
+        "criterion": "calinski_harabasz",
+        "real": 52.9402,
+        "null_mean": 44.8899,
+        "null_std": 3.2294,
+        "null_best": 50.7789,
+        "z_score": 2.4928,
+        "p_value": 0.0476
+      }
+    ],
+    "by_k": [
+      {
+        "null": "gaussian",
+        "k": 2,
+        "silhouette_mean": 0.2145,
+        "silhouette_std": 0.0164,
+        "davies_bouldin_mean": 1.6481,
+        "davies_bouldin_std": 0.0745,
+        "calinski_harabasz_mean": 44.9062,
+        "calinski_harabasz_std": 3.7796
+      },
+      {
+        "null": "gaussian",
+        "k": 3,
+        "silhouette_mean": 0.2072,
+        "silhouette_std": 0.0126,
+        "davies_bouldin_mean": 1.4152,
+        "davies_bouldin_std": 0.059,
+        "calinski_harabasz_mean": 44.8899,
+        "calinski_harabasz_std": 3.2294
+      },
+      {
+        "null": "gaussian",
+        "k": 4,
+        "silhouette_mean": 0.1803,
+        "silhouette_std": 0.0128,
+        "davies_bouldin_mean": 1.4822,
+        "davies_bouldin_std": 0.0542,
+        "calinski_harabasz_mean": 39.4835,
+        "calinski_harabasz_std": 3.1007
+      },
+      {
+        "null": "gaussian",
+        "k": 5,
+        "silhouette_mean": 0.1651,
+        "silhouette_std": 0.0111,
+        "davies_bouldin_mean": 1.5599,
+        "davies_bouldin_std": 0.0678,
+        "calinski_harabasz_mean": 35.2031,
+        "calinski_harabasz_std": 2.5671
+      },
+      {
+        "null": "gaussian",
+        "k": 6,
+        "silhouette_mean": 0.1542,
+        "silhouette_std": 0.0124,
+        "davies_bouldin_mean": 1.5786,
+        "davies_bouldin_std": 0.0962,
+        "calinski_harabasz_mean": 31.9932,
+        "calinski_harabasz_std": 2.4654
+      },
+      {
+        "null": "gaussian",
+        "k": 7,
+        "silhouette_mean": 0.1477,
+        "silhouette_std": 0.0103,
+        "davies_bouldin_mean": 1.6045,
+        "davies_bouldin_std": 0.0786,
+        "calinski_harabasz_mean": 29.3912,
+        "calinski_harabasz_std": 2.229
+      },
+      {
+        "null": "gaussian",
+        "k": 8,
+        "silhouette_mean": 0.1395,
+        "silhouette_std": 0.0112,
+        "davies_bouldin_mean": 1.6302,
+        "davies_bouldin_std": 0.0934,
+        "calinski_harabasz_mean": 27.265,
+        "calinski_harabasz_std": 2.1206
+      },
+      {
+        "null": "gaussian",
+        "k": 9,
+        "silhouette_mean": 0.1372,
+        "silhouette_std": 0.0105,
+        "davies_bouldin_mean": 1.6405,
+        "davies_bouldin_std": 0.0939,
+        "calinski_harabasz_mean": 25.5329,
+        "calinski_harabasz_std": 2.0023
+      },
+      {
+        "null": "gaussian",
+        "k": 10,
+        "silhouette_mean": 0.1316,
+        "silhouette_std": 0.0106,
+        "davies_bouldin_mean": 1.6216,
+        "davies_bouldin_std": 0.0639,
+        "calinski_harabasz_mean": 24.0432,
+        "calinski_harabasz_std": 1.745
+      },
+      {
+        "null": "shuffled",
+        "k": 2,
+        "silhouette_mean": 0.0293,
+        "silhouette_std": 0.0088,
+        "davies_bouldin_mean": 5.2253,
+        "davies_bouldin_std": 0.2123,
+        "calinski_harabasz_mean": 4.6271,
+        "calinski_harabasz_std": 0.2912
+      },
+      {
+        "null": "shuffled",
+        "k": 3,
+        "silhouette_mean": 0.0222,
+        "silhouette_std": 0.0029,
+        "davies_bouldin_mean": 4.735,
+        "davies_bouldin_std": 0.1213,
+        "calinski_harabasz_mean": 4.0167,
+        "calinski_harabasz_std": 0.1651
+      },
+      {
+        "null": "shuffled",
+        "k": 4,
+        "silhouette_mean": 0.0189,
+        "silhouette_std": 0.0051,
+        "davies_bouldin_mean": 4.3113,
+        "davies_bouldin_std": 0.1644,
+        "calinski_harabasz_mean": 3.6721,
+        "calinski_harabasz_std": 0.1685
+      },
+      {
+        "null": "shuffled",
+        "k": 5,
+        "silhouette_mean": 0.017,
+        "silhouette_std": 0.0052,
+        "davies_bouldin_mean": 4.0415,
+        "davies_bouldin_std": 0.1345,
+        "calinski_harabasz_mean": 3.4082,
+        "calinski_harabasz_std": 0.1209
+      },
+      {
+        "null": "shuffled",
+        "k": 6,
+        "silhouette_mean": 0.0163,
+        "silhouette_std": 0.0044,
+        "davies_bouldin_mean": 3.7788,
+        "davies_bouldin_std": 0.1472,
+        "calinski_harabasz_mean": 3.2446,
+        "calinski_harabasz_std": 0.0991
+      },
+      {
+        "null": "shuffled",
+        "k": 7,
+        "silhouette_mean": 0.0152,
+        "silhouette_std": 0.0056,
+        "davies_bouldin_mean": 3.5313,
+        "davies_bouldin_std": 0.176,
+        "calinski_harabasz_mean": 3.0624,
+        "calinski_harabasz_std": 0.09
+      },
+      {
+        "null": "shuffled",
+        "k": 8,
+        "silhouette_mean": 0.0147,
+        "silhouette_std": 0.0047,
+        "davies_bouldin_mean": 3.3515,
+        "davies_bouldin_std": 0.2042,
+        "calinski_harabasz_mean": 3.0198,
+        "calinski_harabasz_std": 0.122
+      },
+      {
+        "null": "shuffled",
+        "k": 9,
+        "silhouette_mean": 0.0129,
+        "silhouette_std": 0.0058,
+        "davies_bouldin_mean": 3.2238,
+        "davies_bouldin_std": 0.1245,
+        "calinski_harabasz_mean": 2.9176,
+        "calinski_harabasz_std": 0.0862
+      },
+      {
+        "null": "shuffled",
+        "k": 10,
+        "silhouette_mean": 0.0131,
+        "silhouette_std": 0.0055,
+        "davies_bouldin_mean": 3.1043,
+        "davies_bouldin_std": 0.1575,
+        "calinski_harabasz_mean": 2.8156,
+        "calinski_harabasz_std": 0.0798
+      }
+    ],
+    "k_chosen_by_silhouette_on_null": {
+      "gaussian": {
+        "2": 14,
+        "3": 6
+      },
+      "shuffled": {
+        "2": 17,
+        "3": 2,
+        "4": 1
+      }
+    }
+  },
+  "association": {
+    "method": "Cramer's V and adjusted mutual information between final cluster labels and each proxy; 95% percentile intervals from 1000 bootstrap resamples of zones (labels kept fixed)",
+    "all_zones_infrastructure": [
+      {
+        "proxy": "service_zone",
+        "group": "infrastructure",
+        "n_categories": 5,
+        "cramers_v": 0.3581,
+        "v_low": 0.2902,
+        "v_high": 0.4671,
+        "ami": 0.1399,
+        "ami_low": 0.0847,
+        "ami_high": 0.256
+      },
+      {
+        "proxy": "airport",
+        "group": "infrastructure",
+        "n_categories": 2,
+        "cramers_v": 0.1307,
+        "v_low": 0.0701,
+        "v_high": 0.205,
+        "ami": 0.008,
+        "ami_low": -0.0062,
+        "ami_high": 0.0379
+      },
+      {
+        "proxy": "borough",
+        "group": "infrastructure",
+        "n_categories": 6,
+        "cramers_v": 0.4121,
+        "v_low": 0.3482,
+        "v_high": 0.535,
+        "ami": 0.1354,
+        "ami_low": 0.0874,
+        "ami_high": 0.2547
+      }
+    ],
+    "fair_125_zones": [
+      {
+        "proxy": "service_zone",
+        "group": "infrastructure",
+        "n_categories": 2,
+        "cramers_v": 0.4806,
+        "v_low": 0.3816,
+        "v_high": 0.5925,
+        "ami": 0.1744,
+        "ami_low": 0.0989,
+        "ami_high": 0.2831
+      },
+      {
+        "proxy": "borough",
+        "group": "infrastructure",
+        "n_categories": 4,
+        "cramers_v": 0.4094,
+        "v_low": 0.337,
+        "v_high": 0.512,
+        "ami": 0.1567,
+        "ami_low": 0.091,
+        "ami_high": 0.2771
+      },
+      {
+        "proxy": "income_quartile",
+        "group": "people",
+        "n_categories": 4,
+        "cramers_v": 0.3869,
+        "v_low": 0.3191,
+        "v_high": 0.4949,
+        "ami": 0.124,
+        "ami_low": 0.0754,
+        "ami_high": 0.2285
+      },
+      {
+        "proxy": "density_quartile",
+        "group": "people",
+        "n_categories": 4,
+        "cramers_v": 0.1973,
+        "v_low": 0.1412,
+        "v_high": 0.3534,
+        "ami": 0.0133,
+        "ami_low": -0.005,
+        "ami_high": 0.0976
+      }
+    ],
+    "differences_infrastructure_minus_people": [
+      {
+        "comparison": "service_zone - income_quartile",
+        "measure": "cramers_v",
+        "difference": 0.0937,
+        "low": -0.0204,
+        "high": 0.1834,
+        "share_of_draws_above_0": 0.941
+      },
+      {
+        "comparison": "service_zone - income_quartile",
+        "measure": "ami",
+        "difference": 0.0504,
+        "low": -0.047,
+        "high": 0.1283,
+        "share_of_draws_above_0": 0.819
+      },
+      {
+        "comparison": "service_zone - density_quartile",
+        "measure": "cramers_v",
+        "difference": 0.2833,
+        "low": 0.1173,
+        "high": 0.3712,
+        "share_of_draws_above_0": 1.0
+      },
+      {
+        "comparison": "service_zone - density_quartile",
+        "measure": "ami",
+        "difference": 0.1611,
+        "low": 0.0651,
+        "high": 0.2396,
+        "share_of_draws_above_0": 1.0
+      },
+      {
+        "comparison": "borough - income_quartile",
+        "measure": "cramers_v",
+        "difference": 0.0225,
+        "low": -0.0943,
+        "high": 0.1297,
+        "share_of_draws_above_0": 0.652
+      },
+      {
+        "comparison": "borough - income_quartile",
+        "measure": "ami",
+        "difference": 0.0327,
+        "low": -0.0785,
+        "high": 0.1438,
+        "share_of_draws_above_0": 0.737
+      },
+      {
+        "comparison": "borough - density_quartile",
+        "measure": "cramers_v",
+        "difference": 0.2121,
+        "low": 0.0608,
+        "high": 0.298,
+        "share_of_draws_above_0": 1.0
+      },
+      {
+        "comparison": "borough - density_quartile",
+        "measure": "ami",
+        "difference": 0.1435,
+        "low": 0.0608,
+        "high": 0.2353,
+        "share_of_draws_above_0": 1.0
+      }
+    ],
+    "service_zone_vs_income_quartile_v": 0.6254383712997821,
+    "within_boro_zone": {
+      "n_zones": 81,
+      "table": [
+        {
+          "proxy": "borough",
+          "group": "infrastructure",
+          "n_categories": 4,
+          "cramers_v": 0.3143,
+          "v_low": 0.2174,
+          "v_high": 0.4515,
+          "ami": 0.0646,
+          "ami_low": 0.0154,
+          "ami_high": 0.1862
+        },
+        {
+          "proxy": "income_quartile",
+          "group": "people",
+          "n_categories": 4,
+          "cramers_v": 0.3231,
+          "v_low": 0.2473,
+          "v_high": 0.4726,
+          "ami": 0.0686,
+          "ami_low": 0.0253,
+          "ami_high": 0.1988
+        }
+      ]
+    },
+    "k_sensitivity": [
+      {
+        "k": 2,
+        "V_service_zone": 0.5334,
+        "AMI_service_zone": 0.2526,
+        "V_borough": 0.6242,
+        "AMI_borough": 0.2222,
+        "V_income_quartile": 0.5667,
+        "AMI_income_quartile": 0.1622,
+        "V_density_quartile": 0.2909,
+        "AMI_density_quartile": 0.0313
+      },
+      {
+        "k": 3,
+        "V_service_zone": 0.4806,
+        "AMI_service_zone": 0.1744,
+        "V_borough": 0.4094,
+        "AMI_borough": 0.1567,
+        "V_income_quartile": 0.3869,
+        "AMI_income_quartile": 0.124,
+        "V_density_quartile": 0.1973,
+        "AMI_density_quartile": 0.0133
+      },
+      {
+        "k": 4,
+        "V_service_zone": 0.5095,
+        "AMI_service_zone": 0.1719,
+        "V_borough": 0.3742,
+        "AMI_borough": 0.1716,
+        "V_income_quartile": 0.3436,
+        "AMI_income_quartile": 0.1359,
+        "V_density_quartile": 0.2123,
+        "AMI_density_quartile": 0.0243
+      },
+      {
+        "k": 5,
+        "V_service_zone": 0.6755,
+        "AMI_service_zone": 0.2566,
+        "V_borough": 0.4944,
+        "AMI_borough": 0.2573,
+        "V_income_quartile": 0.3611,
+        "AMI_income_quartile": 0.1236,
+        "V_density_quartile": 0.2859,
+        "AMI_density_quartile": 0.0581
+      },
+      {
+        "k": 6,
+        "V_service_zone": 0.7097,
+        "AMI_service_zone": 0.2663,
+        "V_borough": 0.5089,
+        "AMI_borough": 0.2752,
+        "V_income_quartile": 0.3854,
+        "AMI_income_quartile": 0.1295,
+        "V_density_quartile": 0.3114,
+        "AMI_density_quartile": 0.0631
+      }
+    ],
+    "income_quartile_by_type": [
+      {
+        "cluster": "All-day hub",
+        "Q1 lowest": 12,
+        "Q2": 9,
+        "Q3": 23,
+        "Q4 highest": 25
+      },
+      {
+        "cluster": "Morning commuter",
+        "Q1 lowest": 19,
+        "Q2": 17,
+        "Q3": 3,
+        "Q4 highest": 2
+      },
+      {
+        "cluster": "Nightlife",
+        "Q1 lowest": 1,
+        "Q2": 5,
+        "Q3": 5,
+        "Q4 highest": 4
+      }
+    ]
+  }
+}
