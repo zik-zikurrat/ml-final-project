@@ -1,0 +1,898 @@
+{
+  "data": {
+    "n_zones": 218,
+    "n_zones_with_income": 201,
+    "train_rows": 1559136,
+    "test_rows": 319152,
+    "train_period": "2024-01-08 to 2024-10-31",
+    "test_period": "2024-11-01 to 2024-12-31",
+    "test_pickups": 7418623,
+    "test_share_zero_hours": 0.4006680202536722,
+    "features": [
+      "hour",
+      "day_of_week",
+      "holiday",
+      "snow_cm",
+      "zone_mean",
+      "lag_7d",
+      "mobility_type"
+    ],
+    "income_quartiles": [
+      {
+        "income_quartile": "Q1 (lowest)",
+        "n_zones": 51,
+        "income_min": 28981.4898,
+        "income_max": 65529.3821,
+        "median_pickups_per_hour": 0.4969,
+        "share_in_manhattan": 0.1373
+      },
+      {
+        "income_quartile": "Q2",
+        "n_zones": 50,
+        "income_min": 66246.2653,
+        "income_max": 85843.5917,
+        "median_pickups_per_hour": 0.6177,
+        "share_in_manhattan": 0.16
+      },
+      {
+        "income_quartile": "Q3",
+        "n_zones": 50,
+        "income_min": 85870.1824,
+        "income_max": 120740.2863,
+        "median_pickups_per_hour": 0.6779,
+        "share_in_manhattan": 0.12
+      },
+      {
+        "income_quartile": "Q4 (highest)",
+        "n_zones": 50,
+        "income_min": 124418.1044,
+        "income_max": 239156.5999,
+        "median_pickups_per_hour": 64.9411,
+        "share_in_manhattan": 0.68
+      }
+    ]
+  },
+  "leakage_check_mobility_type": {
+    "zones_keep_type": 128,
+    "n_zones": 138,
+    "ari_stage1_vs_jan_oct_refit": 0.7654107683773634,
+    "overall_wape_by_variant": {
+      "Stage 1 types (main model)": 0.25527966141064057,
+      "types refit on Jan-Oct (leak-free)": 0.2556615805589978,
+      "no mobility type": 0.2553951992381637
+    }
+  },
+  "accuracy_seed_42": [
+    {
+      "forecast": "HGB Poisson model",
+      "overall_wape": 0.2553,
+      "overall_bias": -0.0632,
+      "mean_zone_wape": 0.791
+    },
+    {
+      "forecast": "Seasonal naive (last week)",
+      "overall_wape": 0.3109,
+      "overall_bias": 0.0479,
+      "mean_zone_wape": 0.9567
+    },
+    {
+      "forecast": "Historical mean (Jan-Oct)",
+      "overall_wape": 0.2667,
+      "overall_bias": -0.0752,
+      "mean_zone_wape": 0.8008
+    }
+  ],
+  "accuracy_5_seeds": {
+    "overall_wape": {
+      "mean": 0.254969483647967,
+      "std": 0.00033139058118396986
+    },
+    "overall_bias": {
+      "mean": -0.06278144075009401,
+      "std": 0.0007066948896865882
+    },
+    "mean_zone_wape": {
+      "mean": 0.7903847765878084,
+      "std": 0.00045247504735219956
+    }
+  },
+  "errors_by_income_quartile": [
+    {
+      "income_quartile": "Q1 (lowest)",
+      "n_zones": 51,
+      "wape": 0.9271,
+      "noise_floor": 0.9107,
+      "excess_wape": 0.0164,
+      "bias": -0.1367,
+      "median_pickups_per_hour": 0.4969
+    },
+    {
+      "income_quartile": "Q2",
+      "n_zones": 50,
+      "wape": 0.9028,
+      "noise_floor": 0.9131,
+      "excess_wape": -0.0103,
+      "bias": -0.1815,
+      "median_pickups_per_hour": 0.6177
+    },
+    {
+      "income_quartile": "Q3",
+      "n_zones": 50,
+      "wape": 0.9359,
+      "noise_floor": 0.9196,
+      "excess_wape": 0.0163,
+      "bias": -0.1436,
+      "median_pickups_per_hour": 0.6779
+    },
+    {
+      "income_quartile": "Q4 (highest)",
+      "n_zones": 50,
+      "wape": 0.4139,
+      "noise_floor": 0.2892,
+      "excess_wape": 0.1247,
+      "bias": -0.1159,
+      "median_pickups_per_hour": 64.9411
+    }
+  ],
+  "noise_floor_vs_wape_spearman": 0.9677425146336673,
+  "most_under_predicted_zones": [
+    {
+      "zone_id": 67,
+      "zone": "Dyker Heights",
+      "borough": "Brooklyn",
+      "test_pickups": 544,
+      "wape": 1.1738,
+      "bias": -0.5392
+    },
+    {
+      "zone_id": 257,
+      "zone": "Windsor Terrace",
+      "borough": "Brooklyn",
+      "test_pickups": 538,
+      "wape": 1.1693,
+      "bias": -0.4259
+    },
+    {
+      "zone_id": 133,
+      "zone": "Kensington",
+      "borough": "Brooklyn",
+      "test_pickups": 831,
+      "wape": 0.9948,
+      "bias": -0.4011
+    }
+  ],
+  "most_over_predicted_zones": [
+    {
+      "zone_id": 194,
+      "zone": "Randalls Island",
+      "borough": "Manhattan",
+      "test_pickups": 284,
+      "wape": 1.6918,
+      "bias": 0.1887
+    },
+    {
+      "zone_id": 207,
+      "zone": "Saint Michaels Cemetery/Woodside",
+      "borough": "Queens",
+      "test_pickups": 366,
+      "wape": 1.3291,
+      "bias": 0.375
+    },
+    {
+      "zone_id": 93,
+      "zone": "Flushing Meadows-Corona Park",
+      "borough": "Queens",
+      "test_pickups": 1428,
+      "wape": 2.2476,
+      "bias": 1.7244
+    }
+  ],
+  "most_under_predicted_zone_monthly_pickups": {
+    "1": 113,
+    "2": 84,
+    "3": 112,
+    "4": 125,
+    "5": 127,
+    "6": 170,
+    "7": 95,
+    "8": 110,
+    "9": 163,
+    "10": 175,
+    "11": 197,
+    "12": 347
+  },
+  "fairness_q1_vs_q4": [
+    {
+      "metric": "WAPE gap (Q1 - Q4)",
+      "estimate": 0.5132,
+      "ci_low": 0.3892,
+      "ci_high": 0.6296,
+      "n_low": 51,
+      "n_high": 50
+    },
+    {
+      "metric": "WAPE ratio (Q1 / Q4)",
+      "estimate": 2.2398,
+      "ci_low": 1.8124,
+      "ci_high": 2.8191,
+      "n_low": 51,
+      "n_high": 50
+    },
+    {
+      "metric": "bias gap (Q1 - Q4)",
+      "estimate": -0.0208,
+      "ci_low": -0.0614,
+      "ci_high": 0.0194,
+      "n_low": 51,
+      "n_high": 50
+    },
+    {
+      "metric": "under-prediction ratio (Q1 / Q4)",
+      "estimate": 1.1795,
+      "ci_low": 0.8661,
+      "ci_high": 1.6338,
+      "n_low": 51,
+      "n_high": 50
+    },
+    {
+      "metric": "excess-WAPE gap (Q1 - Q4)",
+      "estimate": -0.1083,
+      "ci_low": -0.1481,
+      "ci_high": -0.0676,
+      "n_low": 51,
+      "n_high": 50
+    }
+  ],
+  "fairness_q1_vs_q4_by_forecast": [
+    {
+      "forecast": "HGB Poisson model",
+      "metric": "WAPE gap (Q1 - Q4)",
+      "estimate": 0.5132,
+      "ci_low": 0.3892,
+      "ci_high": 0.6296
+    },
+    {
+      "forecast": "HGB Poisson model",
+      "metric": "WAPE ratio (Q1 / Q4)",
+      "estimate": 2.2398,
+      "ci_low": 1.8124,
+      "ci_high": 2.8191
+    },
+    {
+      "forecast": "HGB Poisson model",
+      "metric": "bias gap (Q1 - Q4)",
+      "estimate": -0.0208,
+      "ci_low": -0.0614,
+      "ci_high": 0.0194
+    },
+    {
+      "forecast": "HGB Poisson model",
+      "metric": "under-prediction ratio (Q1 / Q4)",
+      "estimate": 1.1795,
+      "ci_low": 0.8661,
+      "ci_high": 1.6338
+    },
+    {
+      "forecast": "Seasonal naive (last week)",
+      "metric": "WAPE gap (Q1 - Q4)",
+      "estimate": 0.6162,
+      "ci_low": 0.47,
+      "ci_high": 0.7519
+    },
+    {
+      "forecast": "Seasonal naive (last week)",
+      "metric": "WAPE ratio (Q1 / Q4)",
+      "estimate": 2.1862,
+      "ci_low": 1.7809,
+      "ci_high": 2.7382
+    },
+    {
+      "forecast": "Seasonal naive (last week)",
+      "metric": "bias gap (Q1 - Q4)",
+      "estimate": -0.0134,
+      "ci_low": -0.0288,
+      "ci_high": 0.0038
+    },
+    {
+      "forecast": "Seasonal naive (last week)",
+      "metric": "under-prediction ratio (Q1 / Q4)",
+      "estimate": 0.7571,
+      "ci_low": 0.4981,
+      "ci_high": 1.0725
+    },
+    {
+      "forecast": "Historical mean (Jan-Oct)",
+      "metric": "WAPE gap (Q1 - Q4)",
+      "estimate": 0.514,
+      "ci_low": 0.3907,
+      "ci_high": 0.6317
+    },
+    {
+      "forecast": "Historical mean (Jan-Oct)",
+      "metric": "WAPE ratio (Q1 / Q4)",
+      "estimate": 2.2214,
+      "ci_low": 1.8044,
+      "ci_high": 2.7795
+    },
+    {
+      "forecast": "Historical mean (Jan-Oct)",
+      "metric": "bias gap (Q1 - Q4)",
+      "estimate": 0.0035,
+      "ci_low": -0.0352,
+      "ci_high": 0.0437
+    },
+    {
+      "forecast": "Historical mean (Jan-Oct)",
+      "metric": "under-prediction ratio (Q1 / Q4)",
+      "estimate": 0.972,
+      "ci_low": 0.709,
+      "ci_high": 1.3527
+    }
+  ],
+  "fairness_q1_vs_q4_5_seeds": {
+    "wape_gap": {
+      "mean": 0.5129495458986384,
+      "std": 0.0006511121943254624
+    },
+    "wape_ratio": {
+      "mean": 2.2400012354049377,
+      "std": 0.0020694687020585455
+    },
+    "bias_gap": {
+      "mean": -0.023312673878179063,
+      "std": 0.0006129842333218773
+    },
+    "underprediction_ratio": {
+      "mean": 1.2015618970077802,
+      "std": 0.004798013366851256
+    }
+  },
+  "quartile_means_with_ci": [
+    {
+      "quartile": "Q1 (lowest)",
+      "measure": "wape",
+      "mean": 0.9271,
+      "ci_low": 0.8395,
+      "ci_high": 1.0104,
+      "n": 51
+    },
+    {
+      "quartile": "Q1 (lowest)",
+      "measure": "noise_floor",
+      "mean": 0.9107,
+      "ci_low": 0.8041,
+      "ci_high": 1.0139,
+      "n": 51
+    },
+    {
+      "quartile": "Q1 (lowest)",
+      "measure": "bias",
+      "mean": -0.1367,
+      "ci_low": -0.1624,
+      "ci_high": -0.1095,
+      "n": 51
+    },
+    {
+      "quartile": "Q2",
+      "measure": "wape",
+      "mean": 0.9028,
+      "ci_low": 0.8129,
+      "ci_high": 0.9982,
+      "n": 50
+    },
+    {
+      "quartile": "Q2",
+      "measure": "noise_floor",
+      "mean": 0.9131,
+      "ci_low": 0.7938,
+      "ci_high": 1.0346,
+      "n": 50
+    },
+    {
+      "quartile": "Q2",
+      "measure": "bias",
+      "mean": -0.1815,
+      "ci_low": -0.2172,
+      "ci_high": -0.147,
+      "n": 50
+    },
+    {
+      "quartile": "Q3",
+      "measure": "wape",
+      "mean": 0.9359,
+      "ci_low": 0.8229,
+      "ci_high": 1.0609,
+      "n": 50
+    },
+    {
+      "quartile": "Q3",
+      "measure": "noise_floor",
+      "mean": 0.9196,
+      "ci_low": 0.7877,
+      "ci_high": 1.0659,
+      "n": 50
+    },
+    {
+      "quartile": "Q3",
+      "measure": "bias",
+      "mean": -0.1436,
+      "ci_low": -0.1723,
+      "ci_high": -0.117,
+      "n": 50
+    },
+    {
+      "quartile": "Q4 (highest)",
+      "measure": "wape",
+      "mean": 0.4139,
+      "ci_low": 0.3352,
+      "ci_high": 0.5156,
+      "n": 50
+    },
+    {
+      "quartile": "Q4 (highest)",
+      "measure": "noise_floor",
+      "mean": 0.2892,
+      "ci_low": 0.1924,
+      "ci_high": 0.4193,
+      "n": 50
+    },
+    {
+      "quartile": "Q4 (highest)",
+      "measure": "bias",
+      "mean": -0.1159,
+      "ci_low": -0.1488,
+      "ci_high": -0.0897,
+      "n": 50
+    }
+  ],
+  "intersection_cells": [
+    {
+      "income_half": "high income",
+      "area": "Manhattan",
+      "n_zones": 40,
+      "small_cell_warning": false,
+      "wape": 0.2416,
+      "wape_low": 0.231,
+      "wape_high": 0.2531,
+      "noise_floor": 0.089,
+      "bias": -0.056,
+      "bias_low": -0.0655,
+      "bias_high": -0.0454
+    },
+    {
+      "income_half": "high income",
+      "area": "outer boroughs",
+      "n_zones": 61,
+      "small_cell_warning": false,
+      "wape": 0.9616,
+      "wape_low": 0.871,
+      "wape_high": 1.0629,
+      "noise_floor": 0.9434,
+      "bias": -0.1816,
+      "bias_low": -0.2084,
+      "bias_high": -0.1553
+    },
+    {
+      "income_half": "low income",
+      "area": "Manhattan",
+      "n_zones": 15,
+      "small_cell_warning": true,
+      "wape": 0.5289,
+      "wape_low": 0.3797,
+      "wape_high": 0.7224,
+      "noise_floor": 0.3851,
+      "bias": -0.0233,
+      "bias_low": -0.0459,
+      "bias_high": 0.0014
+    },
+    {
+      "income_half": "low income",
+      "area": "outer boroughs",
+      "n_zones": 85,
+      "small_cell_warning": false,
+      "wape": 0.9842,
+      "wape_low": 0.9273,
+      "wape_high": 1.0452,
+      "noise_floor": 1.0077,
+      "bias": -0.1806,
+      "bias_low": -0.2029,
+      "bias_high": -0.1581
+    }
+  ],
+  "intersection_gaps": [
+    {
+      "comparison": "low-income outer vs high-income Manhattan",
+      "measure": "wape",
+      "estimate": 0.7427,
+      "ci_low": 0.6847,
+      "ci_high": 0.8056,
+      "n_low": 85,
+      "n_high": 40
+    },
+    {
+      "comparison": "low-income outer vs high-income Manhattan",
+      "measure": "bias",
+      "estimate": -0.1247,
+      "ci_low": -0.1504,
+      "ci_high": -0.0971,
+      "n_low": 85,
+      "n_high": 40
+    },
+    {
+      "comparison": "low-income outer vs high-income Manhattan",
+      "measure": "excess_wape",
+      "estimate": -0.1761,
+      "ci_low": -0.2008,
+      "ci_high": -0.1491,
+      "n_low": 85,
+      "n_high": 40
+    },
+    {
+      "comparison": "income gap inside Manhattan (low - high)",
+      "measure": "wape",
+      "estimate": 0.2873,
+      "ci_low": 0.1434,
+      "ci_high": 0.4703,
+      "n_low": 15,
+      "n_high": 40
+    },
+    {
+      "comparison": "income gap inside Manhattan (low - high)",
+      "measure": "bias",
+      "estimate": 0.0327,
+      "ci_low": 0.0065,
+      "ci_high": 0.0593,
+      "n_low": 15,
+      "n_high": 40
+    },
+    {
+      "comparison": "income gap inside Manhattan (low - high)",
+      "measure": "excess_wape",
+      "estimate": -0.0087,
+      "ci_low": -0.0345,
+      "ci_high": 0.0161,
+      "n_low": 15,
+      "n_high": 40
+    },
+    {
+      "comparison": "income gap inside outer boroughs (low - high)",
+      "measure": "wape",
+      "estimate": 0.0226,
+      "ci_low": -0.092,
+      "ci_high": 0.1315,
+      "n_low": 85,
+      "n_high": 61
+    },
+    {
+      "comparison": "income gap inside outer boroughs (low - high)",
+      "measure": "bias",
+      "estimate": 0.001,
+      "ci_low": -0.0345,
+      "ci_high": 0.0345,
+      "n_low": 85,
+      "n_high": 61
+    },
+    {
+      "comparison": "income gap inside outer boroughs (low - high)",
+      "measure": "excess_wape",
+      "estimate": -0.0417,
+      "ci_low": -0.0805,
+      "ci_high": -0.0034,
+      "n_low": 85,
+      "n_high": 61
+    },
+    {
+      "comparison": "place gap among low-income zones (outer - Manhattan)",
+      "measure": "wape",
+      "estimate": 0.4553,
+      "ci_low": 0.2748,
+      "ci_high": 0.6201,
+      "n_low": 85,
+      "n_high": 15
+    },
+    {
+      "comparison": "place gap among low-income zones (outer - Manhattan)",
+      "measure": "bias",
+      "estimate": -0.1574,
+      "ci_low": -0.1899,
+      "ci_high": -0.1245,
+      "n_low": 85,
+      "n_high": 15
+    },
+    {
+      "comparison": "place gap among low-income zones (outer - Manhattan)",
+      "measure": "excess_wape",
+      "estimate": -0.1673,
+      "ci_low": -0.2028,
+      "ci_high": -0.1315,
+      "n_low": 85,
+      "n_high": 15
+    }
+  ],
+  "proxy": {
+    "auc_5fold_cv_5_seeds": [
+      {
+        "target": "low vs high half (201 zones)",
+        "feature": "zone volume (log pickups per hour)",
+        "auc_mean": 0.6864,
+        "auc_std": 0.0058
+      },
+      {
+        "target": "low vs high half (201 zones)",
+        "feature": "mobility type",
+        "auc_mean": 0.6743,
+        "auc_std": 0.0131
+      },
+      {
+        "target": "low vs high half (201 zones)",
+        "feature": "volume + mobility type (all zone inputs)",
+        "auc_mean": 0.6763,
+        "auc_std": 0.0099
+      },
+      {
+        "target": "low vs high half (201 zones)",
+        "feature": "borough (not a model input)",
+        "auc_mean": 0.7389,
+        "auc_std": 0.0019
+      },
+      {
+        "target": "Q1 vs Q4 (101 zones)",
+        "feature": "zone volume (log pickups per hour)",
+        "auc_mean": 0.8779,
+        "auc_std": 0.0042
+      },
+      {
+        "target": "Q1 vs Q4 (101 zones)",
+        "feature": "mobility type",
+        "auc_mean": 0.8271,
+        "auc_std": 0.0066
+      },
+      {
+        "target": "Q1 vs Q4 (101 zones)",
+        "feature": "volume + mobility type (all zone inputs)",
+        "auc_mean": 0.8705,
+        "auc_std": 0.0083
+      },
+      {
+        "target": "Q1 vs Q4 (101 zones)",
+        "feature": "borough (not a model input)",
+        "auc_mean": 0.8556,
+        "auc_std": 0.0169
+      }
+    ],
+    "spearman_volume_income": 0.4465816978520156,
+    "spearman_p_value": 3.032043360099588e-11,
+    "share_low_income_by_mobility_type": {
+      "All-day hub": 0.2609,
+      "Morning commuter": 0.6829,
+      "Nightlife": 0.3333,
+      "Not clustered": 0.6447
+    }
+  },
+  "variance_split": [
+    {
+      "target": "wape",
+      "part": "infrastructure_alone",
+      "estimate": 0.9305,
+      "ci_low": 0.9159,
+      "ci_high": 0.9456
+    },
+    {
+      "target": "wape",
+      "part": "people_alone",
+      "estimate": 0.1805,
+      "ci_low": 0.0979,
+      "ci_high": 0.2873
+    },
+    {
+      "target": "wape",
+      "part": "both",
+      "estimate": 0.932,
+      "ci_low": 0.9179,
+      "ci_high": 0.9479
+    },
+    {
+      "target": "wape",
+      "part": "infrastructure_unique",
+      "estimate": 0.7516,
+      "ci_low": 0.6483,
+      "ci_high": 0.8358
+    },
+    {
+      "target": "wape",
+      "part": "people_unique",
+      "estimate": 0.0015,
+      "ci_low": -0.0003,
+      "ci_high": 0.0061
+    },
+    {
+      "target": "wape",
+      "part": "shared",
+      "estimate": 0.179,
+      "ci_low": 0.0955,
+      "ci_high": 0.2857
+    },
+    {
+      "target": "wape",
+      "part": "infrastructure_minus_people",
+      "estimate": 0.7501,
+      "ci_low": 0.6464,
+      "ci_high": 0.8337
+    },
+    {
+      "target": "bias",
+      "part": "infrastructure_alone",
+      "estimate": 0.2382,
+      "ci_low": 0.1804,
+      "ci_high": 0.3416
+    },
+    {
+      "target": "bias",
+      "part": "people_alone",
+      "estimate": 0.0039,
+      "ci_low": -0.005,
+      "ci_high": 0.0407
+    },
+    {
+      "target": "bias",
+      "part": "both",
+      "estimate": 0.2884,
+      "ci_low": 0.2109,
+      "ci_high": 0.4111
+    },
+    {
+      "target": "bias",
+      "part": "infrastructure_unique",
+      "estimate": 0.2845,
+      "ci_low": 0.2022,
+      "ci_high": 0.4058
+    },
+    {
+      "target": "bias",
+      "part": "people_unique",
+      "estimate": 0.0502,
+      "ci_low": 0.0098,
+      "ci_high": 0.1121
+    },
+    {
+      "target": "bias",
+      "part": "shared",
+      "estimate": -0.0463,
+      "ci_low": -0.1161,
+      "ci_high": 0.0252
+    },
+    {
+      "target": "bias",
+      "part": "infrastructure_minus_people",
+      "estimate": 0.2343,
+      "ci_low": 0.1738,
+      "ci_high": 0.3285
+    }
+  ],
+  "bias_regression_coefficients": {
+    "log_volume": 0.029984608948329723,
+    "log_income": -0.05089766066095916
+  },
+  "mitigation_sample_weights": [
+    {
+      "weight": 1,
+      "overall_wape_mean": 0.2551,
+      "overall_wape_std": 0.0005,
+      "wape_q1_mean": 0.9267,
+      "wape_q1_std": 0.0003,
+      "wape_q4_mean": 0.4139,
+      "wape_q4_std": 0.0003,
+      "bias_q1_mean": -0.1389,
+      "bias_q1_std": 0.0005,
+      "bias_q4_mean": -0.1159,
+      "bias_q4_std": 0.0007,
+      "wape_gap_mean": 0.5128,
+      "wape_gap_std": 0.0004,
+      "bias_gap_mean": -0.023,
+      "bias_gap_std": 0.0005
+    },
+    {
+      "weight": 2,
+      "overall_wape_mean": 0.2554,
+      "overall_wape_std": 0.0003,
+      "wape_q1_mean": 0.9265,
+      "wape_q1_std": 0.0005,
+      "wape_q4_mean": 0.4139,
+      "wape_q4_std": 0.0003,
+      "bias_q1_mean": -0.1383,
+      "bias_q1_std": 0.0015,
+      "bias_q4_mean": -0.1158,
+      "bias_q4_std": 0.0005,
+      "wape_gap_mean": 0.5126,
+      "wape_gap_std": 0.0006,
+      "bias_gap_mean": -0.0225,
+      "bias_gap_std": 0.0009
+    },
+    {
+      "weight": 4,
+      "overall_wape_mean": 0.2569,
+      "overall_wape_std": 0.0004,
+      "wape_q1_mean": 0.9259,
+      "wape_q1_std": 0.0001,
+      "wape_q4_mean": 0.4147,
+      "wape_q4_std": 0.0004,
+      "bias_q1_mean": -0.139,
+      "bias_q1_std": 0.0008,
+      "bias_q4_mean": -0.1165,
+      "bias_q4_std": 0.0006,
+      "wape_gap_mean": 0.5112,
+      "wape_gap_std": 0.0003,
+      "bias_gap_mean": -0.0225,
+      "bias_gap_std": 0.0008
+    },
+    {
+      "weight": 8,
+      "overall_wape_mean": 0.2598,
+      "overall_wape_std": 0.0004,
+      "wape_q1_mean": 0.926,
+      "wape_q1_std": 0.0004,
+      "wape_q4_mean": 0.4165,
+      "wape_q4_std": 0.0001,
+      "bias_q1_mean": -0.139,
+      "bias_q1_std": 0.0016,
+      "bias_q4_mean": -0.1169,
+      "bias_q4_std": 0.0008,
+      "wape_gap_mean": 0.5095,
+      "wape_gap_std": 0.0003,
+      "bias_gap_mean": -0.0221,
+      "bias_gap_std": 0.0011
+    },
+    {
+      "weight": 16,
+      "overall_wape_mean": 0.2659,
+      "overall_wape_std": 0.0008,
+      "wape_q1_mean": 0.9263,
+      "wape_q1_std": 0.0006,
+      "wape_q4_mean": 0.4191,
+      "wape_q4_std": 0.0004,
+      "bias_q1_mean": -0.1389,
+      "bias_q1_std": 0.0012,
+      "bias_q4_mean": -0.1145,
+      "bias_q4_std": 0.0003,
+      "wape_gap_mean": 0.5071,
+      "wape_gap_std": 0.0006,
+      "bias_gap_mean": -0.0244,
+      "bias_gap_std": 0.0011
+    }
+  ],
+  "time_blocks": [
+    {
+      "hours_per_block": 1,
+      "wape_q1": 0.9271,
+      "wape_q4": 0.4139,
+      "wape_gap": 0.5132,
+      "gap_low": 0.3892,
+      "gap_high": 0.6296,
+      "wape_ratio": 2.2398,
+      "ratio_low": 1.8124,
+      "ratio_high": 2.8191
+    },
+    {
+      "hours_per_block": 3,
+      "wape_q1": 0.6286,
+      "wape_q4": 0.3407,
+      "wape_gap": 0.2879,
+      "gap_low": 0.2027,
+      "gap_high": 0.3649,
+      "wape_ratio": 1.8449,
+      "ratio_low": 1.5226,
+      "ratio_high": 2.2453
+    },
+    {
+      "hours_per_block": 24,
+      "wape_q1": 0.3217,
+      "wape_q4": 0.2536,
+      "wape_gap": 0.0681,
+      "gap_low": 0.0304,
+      "gap_high": 0.1041,
+      "wape_ratio": 1.2685,
+      "ratio_low": 1.1062,
+      "ratio_high": 1.4586
+    }
+  ]
+}
