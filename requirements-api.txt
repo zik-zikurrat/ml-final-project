@@ -1,0 +1,12 @@
+# Only what the API needs at run time (no pandas, MLflow, torch or Jupyter), used by the Dockerfile and CI.
+# The versions are exactly the ones used to train models/mobility_type_model.joblib: a pickled scikit-learn
+# model must be loaded with the same scikit-learn (and preferably the same numpy and scipy) that saved it.
+fastapi==0.165.2
+starlette==1.10.0
+uvicorn==0.55.0
+pydantic==2.14.4
+scikit-learn==1.9.1
+numpy==2.5.5
+scipy==1.18.1
+joblib==1.6.0
+threadpoolctl==3.8.0

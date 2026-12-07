@@ -1,0 +1,931 @@
+{
+  "model": {
+    "version": "1.0.0",
+    "sklearn_version": "1.9.1",
+    "data_fingerprint": "a7c5b06242336b72",
+    "params": {
+      "k": 3,
+      "method": "kmeans",
+      "n_init": 10,
+      "random_state": 42,
+      "scaler": "StandardScaler",
+      "min_trips_per_year": 5000,
+      "n_zones": 138,
+      "n_features": 48,
+      "model_version": "1.0.0"
+    },
+    "metrics": {
+      "silhouette": 0.2964948912120403,
+      "davies_bouldin": 1.202583585836052,
+      "calinski_harabasz": 52.940166168678076,
+      "k": 3.0,
+      "inertia": 3712.382789092157,
+      "zones_in_type_0": 18.0,
+      "zones_in_type_1": 78.0,
+      "zones_in_type_2": 42.0
+    },
+    "type_names": {
+      "0": "Nightlife",
+      "1": "All-day hub",
+      "2": "Morning commuter"
+    },
+    "type_shares": {
+      "Nightlife": 0.13043478260869565,
+      "All-day hub": 0.5652173913043478,
+      "Morning commuter": 0.30434782608695654
+    },
+    "max_distance_to_centre": 13.75276629967916,
+    "zones_matching_stage1": 138,
+    "mlflow_experiment": "hidden-districts",
+    "mlflow_run_id": "b73f7d6815e840168f2e707b45dfa3f1"
+  },
+  "control": {
+    "same_data": {
+      "max_feature_psi": 0.0,
+      "mean_feature_psi": 0.0,
+      "features_psi_above_0.10": 0,
+      "features_psi_above_0.25": 0,
+      "ks_rejections_p_0.05": 0,
+      "ks_rejections_bonferroni": 0,
+      "type_psi": 0.0,
+      "zones_changed_type": 0
+    },
+    "mean_psi_weekday_features": 0.029130860452758957,
+    "mean_psi_weekend_features": 0.0501219436881295,
+    "new_year_bootstrap_per_seed": [
+      {
+        "seed": 0,
+        "max_feature_psi": 0.119,
+        "mean_feature_psi": 0.0404,
+        "features_psi_above_0.10": 2,
+        "features_psi_above_0.25": 0,
+        "ks_rejections_p_0.05": 0,
+        "ks_rejections_bonferroni": 0,
+        "type_psi": 0.0,
+        "zones_changed_type": 2
+      },
+      {
+        "seed": 1,
+        "max_feature_psi": 0.111,
+        "mean_feature_psi": 0.0375,
+        "features_psi_above_0.10": 2,
+        "features_psi_above_0.25": 0,
+        "ks_rejections_p_0.05": 0,
+        "ks_rejections_bonferroni": 0,
+        "type_psi": 0.0,
+        "zones_changed_type": 0
+      },
+      {
+        "seed": 2,
+        "max_feature_psi": 0.14,
+        "mean_feature_psi": 0.0452,
+        "features_psi_above_0.10": 4,
+        "features_psi_above_0.25": 0,
+        "ks_rejections_p_0.05": 0,
+        "ks_rejections_bonferroni": 0,
+        "type_psi": 0.0003,
+        "zones_changed_type": 1
+      },
+      {
+        "seed": 3,
+        "max_feature_psi": 0.1426,
+        "mean_feature_psi": 0.036,
+        "features_psi_above_0.10": 2,
+        "features_psi_above_0.25": 0,
+        "ks_rejections_p_0.05": 0,
+        "ks_rejections_bonferroni": 0,
+        "type_psi": 0.0003,
+        "zones_changed_type": 1
+      },
+      {
+        "seed": 4,
+        "max_feature_psi": 0.1037,
+        "mean_feature_psi": 0.0391,
+        "features_psi_above_0.10": 1,
+        "features_psi_above_0.25": 0,
+        "ks_rejections_p_0.05": 0,
+        "ks_rejections_bonferroni": 0,
+        "type_psi": 0.0011,
+        "zones_changed_type": 2
+      }
+    ],
+    "new_year_bootstrap_mean": {
+      "max_feature_psi": 0.1232641813657475,
+      "mean_feature_psi": 0.039626402070444225,
+      "features_psi_above_0.10": 2.2,
+      "features_psi_above_0.25": 0.0,
+      "ks_rejections_p_0.05": 0.0,
+      "ks_rejections_bonferroni": 0.0,
+      "type_psi": 0.00031632099083898273,
+      "zones_changed_type": 1.2
+    },
+    "new_year_bootstrap_std": {
+      "max_feature_psi": 0.017377902697685826,
+      "mean_feature_psi": 0.003514291278300438,
+      "features_psi_above_0.10": 1.0954451150103321,
+      "features_psi_above_0.25": 0.0,
+      "ks_rejections_p_0.05": 0.0,
+      "ks_rejections_bonferroni": 0.0,
+      "type_psi": 0.0004314354687448417,
+      "zones_changed_type": 0.8366600265340756
+    }
+  },
+  "bus_lane": {
+    "corridor": "Flatbush Avenue, Brooklyn (approximate line through 10 points)",
+    "corridor_zone_ids": [
+      65,
+      85,
+      89,
+      91,
+      97,
+      181,
+      188,
+      189
+    ],
+    "corridor_zones": [
+      {
+        "zone_id": 65,
+        "zone": "Downtown Brooklyn/MetroTech",
+        "type": "All-day hub",
+        "pickups_2024": 51747,
+        "weekday_rush_share": 0.451
+      },
+      {
+        "zone_id": 85,
+        "zone": "Erasmus",
+        "type": "Morning commuter",
+        "pickups_2024": 6005,
+        "weekday_rush_share": 0.408
+      },
+      {
+        "zone_id": 89,
+        "zone": "Flatbush/Ditmas Park",
+        "type": "Morning commuter",
+        "pickups_2024": 15126,
+        "weekday_rush_share": 0.447
+      },
+      {
+        "zone_id": 91,
+        "zone": "Flatlands",
+        "type": "Morning commuter",
+        "pickups_2024": 10384,
+        "weekday_rush_share": 0.425
+      },
+      {
+        "zone_id": 97,
+        "zone": "Fort Greene",
+        "type": "All-day hub",
+        "pickups_2024": 47141,
+        "weekday_rush_share": 0.379
+      },
+      {
+        "zone_id": 181,
+        "zone": "Park Slope",
+        "type": "Nightlife",
+        "pickups_2024": 24155,
+        "weekday_rush_share": 0.267
+      },
+      {
+        "zone_id": 188,
+        "zone": "Prospect-Lefferts Gardens",
+        "type": "Morning commuter",
+        "pickups_2024": 17139,
+        "weekday_rush_share": 0.396
+      },
+      {
+        "zone_id": 189,
+        "zone": "Prospect Heights",
+        "type": "All-day hub",
+        "pickups_2024": 8230,
+        "weekday_rush_share": 0.364
+      }
+    ],
+    "crossed_but_not_modelled": [
+      "Marine Park/Floyd Bennett Field",
+      "Marine Park/Mill Basin",
+      "Prospect Park"
+    ],
+    "reduction": 0.3,
+    "weekday_hours": [
+      7,
+      8,
+      9,
+      16,
+      17,
+      18,
+      19
+    ],
+    "pickups_moved": 14784.0,
+    "share_of_corridor_pickups_moved": 0.08216665647734915,
+    "ks_critical_statistic": 0.16348398849047457,
+    "max_ks_statistic": 0.036231884057971064,
+    "signals_2024_data": {
+      "max_feature_psi": 0.023974051998079587,
+      "mean_feature_psi": 0.0035343585930516165,
+      "features_psi_above_0.10": 0,
+      "features_psi_above_0.25": 0,
+      "ks_rejections_p_0.05": 0,
+      "ks_rejections_bonferroni": 0,
+      "type_psi": 0.0,
+      "zones_changed_type": 0
+    },
+    "signals_new_year_per_seed": [
+      {
+        "seed": 0,
+        "max_feature_psi": 0.1392,
+        "mean_feature_psi": 0.0442,
+        "features_psi_above_0.10": 2,
+        "features_psi_above_0.25": 0,
+        "ks_rejections_p_0.05": 0,
+        "ks_rejections_bonferroni": 0,
+        "type_psi": 0.0,
+        "zones_changed_type": 2
+      },
+      {
+        "seed": 1,
+        "max_feature_psi": 0.1048,
+        "mean_feature_psi": 0.0379,
+        "features_psi_above_0.10": 1,
+        "features_psi_above_0.25": 0,
+        "ks_rejections_p_0.05": 0,
+        "ks_rejections_bonferroni": 0,
+        "type_psi": 0.0,
+        "zones_changed_type": 0
+      },
+      {
+        "seed": 2,
+        "max_feature_psi": 0.14,
+        "mean_feature_psi": 0.0468,
+        "features_psi_above_0.10": 4,
+        "features_psi_above_0.25": 0,
+        "ks_rejections_p_0.05": 0,
+        "ks_rejections_bonferroni": 0,
+        "type_psi": 0.0003,
+        "zones_changed_type": 1
+      },
+      {
+        "seed": 3,
+        "max_feature_psi": 0.1426,
+        "mean_feature_psi": 0.0382,
+        "features_psi_above_0.10": 3,
+        "features_psi_above_0.25": 0,
+        "ks_rejections_p_0.05": 0,
+        "ks_rejections_bonferroni": 0,
+        "type_psi": 0.0003,
+        "zones_changed_type": 1
+      },
+      {
+        "seed": 4,
+        "max_feature_psi": 0.1037,
+        "mean_feature_psi": 0.0421,
+        "features_psi_above_0.10": 1,
+        "features_psi_above_0.25": 0,
+        "ks_rejections_p_0.05": 0,
+        "ks_rejections_bonferroni": 0,
+        "type_psi": 0.0011,
+        "zones_changed_type": 2
+      }
+    ],
+    "signals_new_year_mean": {
+      "max_feature_psi": 0.12606984264559304,
+      "mean_feature_psi": 0.04183706459315595,
+      "features_psi_above_0.10": 2.2,
+      "features_psi_above_0.25": 0.0,
+      "ks_rejections_p_0.05": 0.0,
+      "ks_rejections_bonferroni": 0.0,
+      "type_psi": 0.00031632099083898273,
+      "zones_changed_type": 1.2
+    },
+    "signals_new_year_std": {
+      "max_feature_psi": 0.01995996786080985,
+      "mean_feature_psi": 0.003860510484497194,
+      "features_psi_above_0.10": 1.3038404810405297,
+      "features_psi_above_0.25": 0.0,
+      "ks_rejections_p_0.05": 0.0,
+      "ks_rejections_bonferroni": 0.0,
+      "type_psi": 0.0004314354687448417,
+      "zones_changed_type": 0.8366600265340756
+    },
+    "top_features_by_psi": [
+      {
+        "feature": "wd_09",
+        "psi": 0.024,
+        "ks_p_value": 1.0
+      },
+      {
+        "feature": "wd_17",
+        "psi": 0.0155,
+        "ks_p_value": 1.0
+      },
+      {
+        "feature": "wd_12",
+        "psi": 0.0135,
+        "ks_p_value": 1.0
+      },
+      {
+        "feature": "wd_11",
+        "psi": 0.0115,
+        "ks_p_value": 1.0
+      },
+      {
+        "feature": "wd_14",
+        "psi": 0.0106,
+        "ks_p_value": 1.0
+      }
+    ],
+    "corridor_types_before_after": [
+      {
+        "zone_id": 65,
+        "zone": "Downtown Brooklyn/MetroTech",
+        "type_before": "All-day hub",
+        "type_after": "All-day hub",
+        "distance_to_own_centre_before": 2.82,
+        "distance_to_own_centre_after": 2.45,
+        "distance_to_next_centre_after": 8.79
+      },
+      {
+        "zone_id": 85,
+        "zone": "Erasmus",
+        "type_before": "Morning commuter",
+        "type_after": "Morning commuter",
+        "distance_to_own_centre_before": 2.93,
+        "distance_to_own_centre_after": 3.8,
+        "distance_to_next_centre_after": 8.91
+      },
+      {
+        "zone_id": 89,
+        "zone": "Flatbush/Ditmas Park",
+        "type_before": "Morning commuter",
+        "type_after": "Morning commuter",
+        "distance_to_own_centre_before": 2.47,
+        "distance_to_own_centre_after": 3.13,
+        "distance_to_next_centre_after": 8.39
+      },
+      {
+        "zone_id": 91,
+        "zone": "Flatlands",
+        "type_before": "Morning commuter",
+        "type_after": "Morning commuter",
+        "distance_to_own_centre_before": 3.91,
+        "distance_to_own_centre_after": 4.43,
+        "distance_to_next_centre_after": 10.84
+      },
+      {
+        "zone_id": 97,
+        "zone": "Fort Greene",
+        "type_before": "All-day hub",
+        "type_after": "All-day hub",
+        "distance_to_own_centre_before": 2.99,
+        "distance_to_own_centre_after": 3.47,
+        "distance_to_next_centre_after": 9.66
+      },
+      {
+        "zone_id": 181,
+        "zone": "Park Slope",
+        "type_before": "Nightlife",
+        "type_after": "Nightlife",
+        "distance_to_own_centre_before": 8.09,
+        "distance_to_own_centre_after": 8.37,
+        "distance_to_next_centre_after": 9.54
+      },
+      {
+        "zone_id": 188,
+        "zone": "Prospect-Lefferts Gardens",
+        "type_before": "Morning commuter",
+        "type_after": "Morning commuter",
+        "distance_to_own_centre_before": 2.64,
+        "distance_to_own_centre_after": 3.83,
+        "distance_to_next_centre_after": 8.7
+      },
+      {
+        "zone_id": 189,
+        "zone": "Prospect Heights",
+        "type_before": "All-day hub",
+        "type_after": "All-day hub",
+        "distance_to_own_centre_before": 6.2,
+        "distance_to_own_centre_after": 6.52,
+        "distance_to_next_centre_after": 8.13
+      }
+    ],
+    "api_example_flatbush_ditmas_park": {
+      "before": {
+        "mobility_type_id": 2,
+        "mobility_type": "Morning commuter",
+        "distances": {
+          "Nightlife": 12.449,
+          "All-day hub": 8.0741,
+          "Morning commuter": 2.4672
+        },
+        "unusual_profile": false,
+        "model_version": "1.0.0"
+      },
+      "after": {
+        "mobility_type_id": 2,
+        "mobility_type": "Morning commuter",
+        "distances": {
+          "Nightlife": 12.7786,
+          "All-day hub": 8.3867,
+          "Morning commuter": 3.133
+        },
+        "unusual_profile": false,
+        "model_version": "1.0.0"
+      }
+    }
+  },
+  "sensitivity": {
+    "stronger_same_corridor": [
+      {
+        "reduction": 0.0,
+        "max_feature_psi": 0.0,
+        "mean_feature_psi": 0.0,
+        "features_psi_above_0.10": 0,
+        "features_psi_above_0.25": 0,
+        "ks_rejections_p_0.05": 0,
+        "ks_rejections_bonferroni": 0,
+        "type_psi": 0.0,
+        "zones_changed_type": 0
+      },
+      {
+        "reduction": 0.1,
+        "max_feature_psi": 0.0116,
+        "mean_feature_psi": 0.0011,
+        "features_psi_above_0.10": 0,
+        "features_psi_above_0.25": 0,
+        "ks_rejections_p_0.05": 0,
+        "ks_rejections_bonferroni": 0,
+        "type_psi": 0.0,
+        "zones_changed_type": 0
+      },
+      {
+        "reduction": 0.2,
+        "max_feature_psi": 0.0147,
+        "mean_feature_psi": 0.0026,
+        "features_psi_above_0.10": 0,
+        "features_psi_above_0.25": 0,
+        "ks_rejections_p_0.05": 0,
+        "ks_rejections_bonferroni": 0,
+        "type_psi": 0.0,
+        "zones_changed_type": 0
+      },
+      {
+        "reduction": 0.3,
+        "max_feature_psi": 0.024,
+        "mean_feature_psi": 0.0035,
+        "features_psi_above_0.10": 0,
+        "features_psi_above_0.25": 0,
+        "ks_rejections_p_0.05": 0,
+        "ks_rejections_bonferroni": 0,
+        "type_psi": 0.0,
+        "zones_changed_type": 0
+      },
+      {
+        "reduction": 0.4,
+        "max_feature_psi": 0.0223,
+        "mean_feature_psi": 0.0039,
+        "features_psi_above_0.10": 0,
+        "features_psi_above_0.25": 0,
+        "ks_rejections_p_0.05": 0,
+        "ks_rejections_bonferroni": 0,
+        "type_psi": 0.0,
+        "zones_changed_type": 0
+      },
+      {
+        "reduction": 0.5,
+        "max_feature_psi": 0.025,
+        "mean_feature_psi": 0.0048,
+        "features_psi_above_0.10": 0,
+        "features_psi_above_0.25": 0,
+        "ks_rejections_p_0.05": 0,
+        "ks_rejections_bonferroni": 0,
+        "type_psi": 0.0,
+        "zones_changed_type": 0
+      },
+      {
+        "reduction": 0.6,
+        "max_feature_psi": 0.0199,
+        "mean_feature_psi": 0.0052,
+        "features_psi_above_0.10": 0,
+        "features_psi_above_0.25": 0,
+        "ks_rejections_p_0.05": 0,
+        "ks_rejections_bonferroni": 0,
+        "type_psi": 0.0,
+        "zones_changed_type": 0
+      },
+      {
+        "reduction": 0.7,
+        "max_feature_psi": 0.0234,
+        "mean_feature_psi": 0.0058,
+        "features_psi_above_0.10": 0,
+        "features_psi_above_0.25": 0,
+        "ks_rejections_p_0.05": 0,
+        "ks_rejections_bonferroni": 0,
+        "type_psi": 0.0,
+        "zones_changed_type": 0
+      },
+      {
+        "reduction": 0.8,
+        "max_feature_psi": 0.0418,
+        "mean_feature_psi": 0.0073,
+        "features_psi_above_0.10": 0,
+        "features_psi_above_0.25": 0,
+        "ks_rejections_p_0.05": 0,
+        "ks_rejections_bonferroni": 0,
+        "type_psi": 0.0,
+        "zones_changed_type": 0
+      }
+    ],
+    "wider_random_zones_mean": [
+      {
+        "n_zones_changed": 8,
+        "max_feature_psi": 0.0112,
+        "mean_feature_psi": 0.0026,
+        "features_psi_above_0.10": 0.0,
+        "features_psi_above_0.25": 0.0,
+        "ks_rejections_p_0.05": 0.0,
+        "ks_rejections_bonferroni": 0.0,
+        "type_psi": 0.0001,
+        "zones_changed_type": 0.2
+      },
+      {
+        "n_zones_changed": 20,
+        "max_feature_psi": 0.0404,
+        "mean_feature_psi": 0.0088,
+        "features_psi_above_0.10": 0.0,
+        "features_psi_above_0.25": 0.0,
+        "ks_rejections_p_0.05": 0.0,
+        "ks_rejections_bonferroni": 0.0,
+        "type_psi": 0.0001,
+        "zones_changed_type": 0.2
+      },
+      {
+        "n_zones_changed": 40,
+        "max_feature_psi": 0.0968,
+        "mean_feature_psi": 0.0211,
+        "features_psi_above_0.10": 0.4,
+        "features_psi_above_0.25": 0.0,
+        "ks_rejections_p_0.05": 0.0,
+        "ks_rejections_bonferroni": 0.0,
+        "type_psi": 0.0001,
+        "zones_changed_type": 0.2
+      },
+      {
+        "n_zones_changed": 70,
+        "max_feature_psi": 0.2107,
+        "mean_feature_psi": 0.0468,
+        "features_psi_above_0.10": 10.6,
+        "features_psi_above_0.25": 0.2,
+        "ks_rejections_p_0.05": 2.8,
+        "ks_rejections_bonferroni": 0.0,
+        "type_psi": 0.0002,
+        "zones_changed_type": 0.6
+      },
+      {
+        "n_zones_changed": 100,
+        "max_feature_psi": 0.3593,
+        "mean_feature_psi": 0.0833,
+        "features_psi_above_0.10": 14.6,
+        "features_psi_above_0.25": 6.6,
+        "ks_rejections_p_0.05": 9.6,
+        "ks_rejections_bonferroni": 1.4,
+        "type_psi": 0.0002,
+        "zones_changed_type": 0.8
+      },
+      {
+        "n_zones_changed": 138,
+        "max_feature_psi": 1.1542,
+        "mean_feature_psi": 0.1614,
+        "features_psi_above_0.10": 18.0,
+        "features_psi_above_0.25": 13.0,
+        "ks_rejections_p_0.05": 12.0,
+        "ks_rejections_bonferroni": 10.0,
+        "type_psi": 0.0003,
+        "zones_changed_type": 1.0
+      }
+    ],
+    "wider_random_zones_std": [
+      {
+        "n_zones_changed": 8,
+        "max_feature_psi": 0.0032,
+        "mean_feature_psi": 0.0006,
+        "features_psi_above_0.10": 0.0,
+        "features_psi_above_0.25": 0.0,
+        "ks_rejections_p_0.05": 0.0,
+        "ks_rejections_bonferroni": 0.0,
+        "type_psi": 0.0001,
+        "zones_changed_type": 0.4472
+      },
+      {
+        "n_zones_changed": 20,
+        "max_feature_psi": 0.0102,
+        "mean_feature_psi": 0.002,
+        "features_psi_above_0.10": 0.0,
+        "features_psi_above_0.25": 0.0,
+        "ks_rejections_p_0.05": 0.0,
+        "ks_rejections_bonferroni": 0.0,
+        "type_psi": 0.0001,
+        "zones_changed_type": 0.4472
+      },
+      {
+        "n_zones_changed": 40,
+        "max_feature_psi": 0.0252,
+        "mean_feature_psi": 0.0023,
+        "features_psi_above_0.10": 0.5477,
+        "features_psi_above_0.25": 0.0,
+        "ks_rejections_p_0.05": 0.0,
+        "ks_rejections_bonferroni": 0.0,
+        "type_psi": 0.0001,
+        "zones_changed_type": 0.4472
+      },
+      {
+        "n_zones_changed": 70,
+        "max_feature_psi": 0.04,
+        "mean_feature_psi": 0.005,
+        "features_psi_above_0.10": 2.0736,
+        "features_psi_above_0.25": 0.4472,
+        "ks_rejections_p_0.05": 0.8367,
+        "ks_rejections_bonferroni": 0.0,
+        "type_psi": 0.0001,
+        "zones_changed_type": 0.5477
+      },
+      {
+        "n_zones_changed": 100,
+        "max_feature_psi": 0.0343,
+        "mean_feature_psi": 0.0014,
+        "features_psi_above_0.10": 0.5477,
+        "features_psi_above_0.25": 0.8944,
+        "ks_rejections_p_0.05": 0.5477,
+        "ks_rejections_bonferroni": 1.1402,
+        "type_psi": 0.0001,
+        "zones_changed_type": 0.4472
+      },
+      {
+        "n_zones_changed": 138,
+        "max_feature_psi": 0.0,
+        "mean_feature_psi": 0.0,
+        "features_psi_above_0.10": 0.0,
+        "features_psi_above_0.25": 0.0,
+        "ks_rejections_p_0.05": 0.0,
+        "ks_rejections_bonferroni": 0.0,
+        "type_psi": 0.0,
+        "zones_changed_type": 0.0
+      }
+    ],
+    "no_change_max_feature_psi_mean": 0.1232641813657475,
+    "no_change_max_feature_psi_std": 0.017377902697685826
+  },
+  "per_zone_monitor": {
+    "threshold_99th_percentile_no_change": 0.013581304730085864,
+    "calibration_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "check_seeds": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "by_reduction_mean": [
+      {
+        "reduction": 0.0,
+        "corridor_zones_flagged": 0.0,
+        "other_zones_flagged": 3.6,
+        "corridor_zones_in_top_8": 0.2,
+        "corridor_median_psi": 0.0031
+      },
+      {
+        "reduction": 0.1,
+        "corridor_zones_flagged": 0.4,
+        "other_zones_flagged": 3.6,
+        "corridor_zones_in_top_8": 1.0,
+        "corridor_median_psi": 0.005
+      },
+      {
+        "reduction": 0.2,
+        "corridor_zones_flagged": 4.6,
+        "other_zones_flagged": 3.6,
+        "corridor_zones_in_top_8": 4.6,
+        "corridor_median_psi": 0.0137
+      },
+      {
+        "reduction": 0.3,
+        "corridor_zones_flagged": 8.0,
+        "other_zones_flagged": 3.6,
+        "corridor_zones_in_top_8": 7.4,
+        "corridor_median_psi": 0.0308
+      },
+      {
+        "reduction": 0.5,
+        "corridor_zones_flagged": 8.0,
+        "other_zones_flagged": 3.6,
+        "corridor_zones_in_top_8": 8.0,
+        "corridor_median_psi": 0.1051
+      }
+    ],
+    "by_reduction_std": [
+      {
+        "reduction": 0.0,
+        "corridor_zones_flagged": 0.0,
+        "other_zones_flagged": 2.6077,
+        "corridor_zones_in_top_8": 0.4472,
+        "corridor_median_psi": 0.0006
+      },
+      {
+        "reduction": 0.1,
+        "corridor_zones_flagged": 0.5477,
+        "other_zones_flagged": 2.6077,
+        "corridor_zones_in_top_8": 1.0,
+        "corridor_median_psi": 0.0009
+      },
+      {
+        "reduction": 0.2,
+        "corridor_zones_flagged": 1.9494,
+        "other_zones_flagged": 2.6077,
+        "corridor_zones_in_top_8": 2.1909,
+        "corridor_median_psi": 0.0015
+      },
+      {
+        "reduction": 0.3,
+        "corridor_zones_flagged": 0.0,
+        "other_zones_flagged": 2.6077,
+        "corridor_zones_in_top_8": 0.5477,
+        "corridor_median_psi": 0.0029
+      },
+      {
+        "reduction": 0.5,
+        "corridor_zones_flagged": 0.0,
+        "other_zones_flagged": 2.6077,
+        "corridor_zones_in_top_8": 0.0,
+        "corridor_median_psi": 0.0044
+      }
+    ],
+    "false_alarm_zones_no_change": [
+      {
+        "index": 93,
+        "zone": "Flushing Meadows-Corona Park",
+        "type": "Nightlife",
+        "years_flagged_of_5": 3,
+        "pickups_2024": 26029
+      },
+      {
+        "index": 195,
+        "zone": "Red Hook",
+        "type": "Morning commuter",
+        "years_flagged_of_5": 3,
+        "pickups_2024": 11204
+      },
+      {
+        "index": 247,
+        "zone": "West Concourse",
+        "type": "All-day hub",
+        "years_flagged_of_5": 3,
+        "pickups_2024": 10112
+      },
+      {
+        "index": 36,
+        "zone": "Bushwick North",
+        "type": "Nightlife",
+        "years_flagged_of_5": 2,
+        "pickups_2024": 9513
+      },
+      {
+        "index": 80,
+        "zone": "East Williamsburg",
+        "type": "Nightlife",
+        "years_flagged_of_5": 2,
+        "pickups_2024": 23809
+      },
+      {
+        "index": 157,
+        "zone": "Maspeth",
+        "type": "Nightlife",
+        "years_flagged_of_5": 2,
+        "pickups_2024": 9580
+      },
+      {
+        "index": 37,
+        "zone": "Bushwick South",
+        "type": "Morning commuter",
+        "years_flagged_of_5": 1,
+        "pickups_2024": 14466
+      },
+      {
+        "index": 198,
+        "zone": "Ridgewood",
+        "type": "Morning commuter",
+        "years_flagged_of_5": 1,
+        "pickups_2024": 5028
+      },
+      {
+        "index": 255,
+        "zone": "Williamsburg (North Side)",
+        "type": "Nightlife",
+        "years_flagged_of_5": 1,
+        "pickups_2024": 35745
+      }
+    ]
+  },
+  "concept_drift": {
+    "method": "refit StandardScaler + KMeans (k = 3) with seeds 0-4 on the new profiles; ARI with the frozen model's predictions; best k in 2..6 by silhouette",
+    "mean": [
+      {
+        "scenario": "no change (2024 data)",
+        "max_feature_psi": 0.0,
+        "zones_changed_type": 0.0,
+        "refit_ari_vs_frozen": 0.8993,
+        "best_k": 3.0
+      },
+      {
+        "scenario": "bus lane, corridor, -30%",
+        "max_feature_psi": 0.024,
+        "zones_changed_type": 0.0,
+        "refit_ari_vs_frozen": 0.8526,
+        "best_k": 3.0
+      },
+      {
+        "scenario": "bus lane, corridor, -80%",
+        "max_feature_psi": 0.0418,
+        "zones_changed_type": 0.0,
+        "refit_ari_vs_frozen": 0.7783,
+        "best_k": 3.0
+      },
+      {
+        "scenario": "all 138 zones, -30%",
+        "max_feature_psi": 1.1542,
+        "zones_changed_type": 1.0,
+        "refit_ari_vs_frozen": 0.8852,
+        "best_k": 3.0
+      },
+      {
+        "scenario": "all 138 zones, -50%",
+        "max_feature_psi": 2.8604,
+        "zones_changed_type": 3.0,
+        "refit_ari_vs_frozen": 0.8616,
+        "best_k": 3.0
+      }
+    ],
+    "std": [
+      {
+        "scenario": "no change (2024 data)",
+        "max_feature_psi": 0.0,
+        "zones_changed_type": 0.0,
+        "refit_ari_vs_frozen": 0.1044,
+        "best_k": 0.0
+      },
+      {
+        "scenario": "bus lane, corridor, -30%",
+        "max_feature_psi": 0.0,
+        "zones_changed_type": 0.0,
+        "refit_ari_vs_frozen": 0.1039,
+        "best_k": 0.0
+      },
+      {
+        "scenario": "bus lane, corridor, -80%",
+        "max_feature_psi": 0.0,
+        "zones_changed_type": 0.0,
+        "refit_ari_vs_frozen": 0.0187,
+        "best_k": 0.0
+      },
+      {
+        "scenario": "all 138 zones, -30%",
+        "max_feature_psi": 0.0,
+        "zones_changed_type": 0.0,
+        "refit_ari_vs_frozen": 0.1107,
+        "best_k": 0.0
+      },
+      {
+        "scenario": "all 138 zones, -50%",
+        "max_feature_psi": 0.0,
+        "zones_changed_type": 0.0,
+        "refit_ari_vs_frozen": 0.1308,
+        "best_k": 0.0
+      }
+    ]
+  },
+  "drift_settings": {
+    "psi_bins": 10,
+    "psi_min_share": 0.0001,
+    "psi_warning": 0.1,
+    "psi_alert": 0.25,
+    "ks_alpha": 0.05,
+    "ks_bonferroni_alpha": 0.0010416666666666667,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "check_seeds": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  }
+}

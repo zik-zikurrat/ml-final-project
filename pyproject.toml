@@ -9,7 +9,14 @@ where = ["src"]
 [tool.ruff]
 line-length = 120
 target-version = "py310"
+extend-exclude = ["mlruns"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src", "."]
 testpaths = ["tests"]
+filterwarnings = [
+    # Starlette's TestClient asks for the new `httpx2` package; plain httpx still works for our tests
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+    # the shared data helper (src/hidden_districts/data.py) uses the old pandas name `dayofweek`; harmless
+    "ignore:.*dayofweek.*",
+]
