@@ -237,5 +237,5 @@ the models, never as an input.
 ## AI assistance
 
 An AI assistant (Claude, by Anthropic) was used to help write the code, the notebooks and the texts of this
-repository. The student reviewed all of it, ran every notebook, script and test, checked the numbers against the
+repository was written by student Polevchshikov Zakariya. The student reviewed code, ran every notebook, script and test, checked the numbers against the
 results files, and can explain every line.
